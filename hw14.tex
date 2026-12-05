@@ -1,0 +1,185 @@
+\documentclass[reqno]{amsart} 
+\usepackage{amssymb,latexsym,amsmath,amscd,graphicx,setspace,amsthm,verbatim,enumitem}
+\usepackage[margin = 3 cm]{geometry}
+
+\def\upint{\mathchoice%
+    {\mkern13mu\overline{\vphantom{\intop}\mkern7mu}\mkern-20mu}%
+    {\mkern7mu\overline{\vphantom{\intop}\mkern7mu}\mkern-14mu}%
+    {\mkern7mu\overline{\vphantom{\intop}\mkern7mu}\mkern-14mu}%
+    {\mkern7mu\overline{\vphantom{\intop}\mkern7mu}\mkern-14mu}%
+  \int}
+\def\lowint{\mkern3mu\underline{\vphantom{\intop}\mkern7mu}\mkern-10mu\int}
+
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{question}{Question}
+\newtheorem{problem}{Problem}
+      
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newenvironment{solution1}{\paragraph{\emph{Solution $1$}.}}{\hfill$\square$}
+\newenvironment{solution2}{\paragraph{\emph{Solution $2$}.}}{\hfill$\square$}
+\newenvironment{solution3}{\paragraph{\emph{Solution $3$}.}}{\hfill$\square$}
+
+\begin{document} 
+
+\title[Homework 14]{Homework 14}
+
+\date{\today} 
+\maketitle 
+
+
+The big three theorems (MCT, Fatou and DCT) all have an a.e. version that is important to be aware of.  Let's start with the following problem to realize that.
+
+\begin{problem}
+One way to show the equality
+$$\log 2 = \sum_{k=1}^{\infty} \frac{(-1)^{k-1}}{k} $$
+is as follows.
+\begin{enumerate}
+\item For $ n \ge 0$, define $f_{n}:[0,1] \rightarrow \mathbb{R}$ via 
+$$x \mapsto f_{n}(x) = \sum_{k=0}^{n}(-x)^{k}. $$
+Show that for all $n \ge 0$, one has
+$$f_{n}(x) = \frac{1 - (-x)^{n+1}}{1 + x}. $$ 
+\item Show that for all $x \in [0,1)$, one has
+$$\lim_{n \to \infty} f_{n}(x) = \frac{1}{1+x}. $$
+\item Does the sequence $(f_{n})_{n=1}^{\infty}$ converge when $x = 1$?  Explain carefully.
+\item Show that $|f_{n}(x)| \le 2$ for all $n \ge 0$ and for all $x \in [0,1]$.
+\item Now, the constant function $2$ dominates the sequence $(f_{n})_{n=1}^{\infty}$ and $\int_{0}^{1}2 < \infty$, so it seems that we could apply the DCT, except that 
+$$f_{n} \to \frac{1}{1+x} \text{ {\bfseries a.e.} on } [0,1]$$
+and {\bfseries not everywhere} on $[0,1]$, because of what is happening at $x = 1$.  Nonetheless, the a.e. version of the DCT that you will prove in Problem \ref{dctae} below will justify the following calculation:
+\begin{equation*}
+\begin{aligned}
+\log 2 &= \int_{0}^{1} \frac{1}{1+x} \\
+&= \int_{0}^{1} \lim_{n \to \infty} f_{n} \text{ (a.e.) }\\
+&= \lim_{n \to \infty} \int_{0}^{1} f_{n} \\
+&= \lim_{n \to \infty} \sum_{k=0}^{n} (-1)^{k} \int_{0}^{1}x^{k}\\
+&= \lim_{n \to \infty} \sum_{k=0}^{n} \frac{(-1)^{k}}{k+1}\\
+&= \sum_{k=1}^{\infty} \frac{(-1)^{k-1}}{k}.
+\end{aligned}
+\end{equation*}
+\end{enumerate}
+\end{problem}
+\begin{solution1}
+
+\end{solution1}
+
+Now, go ahead and prove the a.e. version of the MCT:
+
+\begin{problem}[Monotone Convergence Theorem, a.e. version]
+Let $(X,\mathcal{A},\mu)$ be a measure space and let
+$$f,f_{n}:X \rightarrow [0,\infty] $$
+be measurable functions for all $n \ge 1$.  Assume that
+\begin{enumerate}
+\item For all $n \ge 1$, one has $f_{n} \le f_{n+1}$ a.e. on $X$,
+\item One has $f_{n} \rightarrow f$ a.e. on $X$ as $n \to \infty$.
+\end{enumerate}
+Then
+$$\lim_{n \to \infty} \int_{X}f_{n} = \int_{X}f. $$
+\end{problem}
+\begin{solution1}
+
+\end{solution1}
+
+And go ahead and prove the a.e. version of the DCT:
+\begin{problem}[Dominated Convergence Theorem, a.e. version] \label{dctae}
+Let $(X,\mathcal{A},\mu)$ be a measure space, and let 
+$$f,f_{n}:X \rightarrow [-\infty,\infty] $$
+be measurable functions for all $n \ge 1$.  Assume that:
+\begin{enumerate}
+\item One has $f_{n} \to f$ a.e. on $X$,
+\item There exists a measurable function $g:X \rightarrow [0,\infty]$ such that
+\begin{enumerate}
+\item For all $n \ge 1$, one has $|f_{n}| \le g$ a.e. on $X$,
+\item $\int_{X}g < \infty$.
+\end{enumerate}
+\end{enumerate}
+Then $\int_{X}f$ and $\int_{X}f_{n}$ are defined and
+$$\lim_{n \to \infty} \int_{X}f_{n} = \int_{X} f. $$
+\end{problem}
+\begin{solution1}
+
+\end{solution1}
+
+{\bfseries Subtlety}: The astute student will notice that in the a.e. versions of the MCT and DCT, we assume that $f$ is measurable and we did not have that assumption in the versions we went over in class.  The reason is that otherwise we would have that $f$ is equal a.e. to a measurable function and we've seen in class that this does not imply that $f$ itself is measurable unless we assume moreover that $(X,\mathcal{A},\mu)$ is a complete measure space.
+
+
+\begin{problem}
+Show that 
+$$\frac{\pi}{4} = \sum_{k=0}^{\infty} \frac{(-1)^{k}}{2k+1}. $$
+(Hint:  Consider $f_{n}(x) = \sum_{k=0}^{n} (-1)^{k} x^{2k}$.)
+\end{problem}
+\begin{solution1}
+
+\end{solution1}
+
+We pointed out in class and in previous homework assignments that by applying the Lebesgue theory to the measure space $(\mathbb{N},\mathcal{P}(\mathbb{N}),\mu)$, where $\mu$ is the counting measure, one obtains the theory of absolutely convergent series.  Similarly, the theorem we proved in class about continuity of a function of the form
+$$y \mapsto F(y) = \int_{X}f(x,y), $$
+where $X$ is a measure space, $Y$ a metric space, and $f:X \times Y \rightarrow \mathbb{R}$ is a function can be applied to {\bfseries series of functions} when $X$ is taken to be the measure space $\mathbb{N}$.  A consequence (if you have time think about that) is the continuity of functions given by power series on the interior of their interval of convergence.  
+
+Since the Riemann zeta function is in the news, go ahead and use this theorem to work on the following problems.
+
+\begin{problem}
+Let 
+$$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^{s}}.$$
+\begin{enumerate}
+\item Show that $\zeta(s)$ makes sense for $s > 1$.
+\item Show that $\zeta:(1,\infty) \rightarrow \mathbb{R}_{\ge 0}$ is a continuous function.
+\end{enumerate}
+\end{problem}
+\begin{solution1}
+
+\end{solution1}
+
+
+\begin{problem}
+Prove that
+$$\mathcal{M}\left\{ \frac{1}{e^{x} - 1}\right\}(s) = \Gamma(s) \zeta(s) $$
+for all $s > 1$, where $\mathcal{M}$ is the Mellin transform.  (Hint:  Use the geometric series to deduce
+$$\frac{1}{e^{x} - 1} = \sum_{n = 1}^{\infty} e^{-nx}, $$
+for $x > 0$ and then use the MCT...)
+\end{problem}
+\begin{solution1}
+
+\end{solution1}
+
+For those of you who are interested:  The Dirichlet $\eta$-function is defined by
+$$\eta(s) = \sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k^{s}}, $$
+and this expression can be shown to make sense for $s> 0$.  One can show that for $s > 1$, we have
+$$\eta(s) = (1-2^{1-s}) \zeta(s). $$
+Problem $1$ gives
+\begin{equation} \label{un}
+\eta(1) = \log 2. 
+\end{equation}
+Let $\chi:\mathbb{Z}_{>0} \rightarrow \mathbb{R}$ be defined via
+\begin{equation*}
+\chi(n) = 
+\begin{cases}
+0, &\text{ if } n \equiv 0 \pmod{2};\\
+1, &\text{ if } n \equiv 1 \pmod{4};\\
+-1, &\text{ if } n \equiv 3 \pmod{4}.
+\end{cases}
+\end{equation*}
+The Dirichlet $L$-function associated to $\chi$ is defined by
+$$L(s,\chi) =\sum_{k=1}^{\infty}\frac{\chi(k)}{k^{s}}, $$
+which can be shown to make sense for $s > 0$.  Problem 4 can be reformulated as 
+\begin{equation} \label{deux}
+L(1,\chi) = \frac{\pi}{4}. 
+\end{equation}
+Both formulas (\ref{un}) and (\ref{deux}) are instances of {\bfseries special values of zeta and $L$-functions}, an area of number theory that I find fascinating...
+
+
+\end{document}
+
+
+
+
+
+
+
+
